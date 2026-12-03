@@ -1,0 +1,65 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F7F6FA;
+}
+
+.sidebar-wrapper {
+  width: 260px;
+  background: #FFFFFF;
+  color: #241E2B;
+  border-right: 1px solid #E4DFEC;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  overflow-y: auto;
+  transition: transform 0.2s ease-in-out;
+}
+
+.main-content-wrapper {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 1rem;
+  color: #5D5468;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.sidebar-link:hover {
+  background-color: #F7F6FA;
+  color: #241E2B;
+}
+
+.sidebar-link.active {
+  background-color: #6D597A;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(109, 89, 122, 0.25);
+}
+
+@media (max-width: 991.98px) {
+  .sidebar-wrapper {
+    transform: translateX(-100%);
+  }
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+  }
+  .main-content-wrapper {
+    margin-left: 0;
+  }
+}
